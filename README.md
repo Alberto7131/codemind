@@ -224,7 +224,7 @@ $env:CODEMIND_ALLOWED_LOCAL_ROOTS = '["C:\\Users\\you\\src"]'
 
 Register it with \`source_type\` set to \`local\` and \`source\` set to the absolute Git root. Only roots inside the configured allowed directories are accepted.
 
-Poll \`GET /api/v1/ingestions/{ingestion_id}\` until the ingestion is \`succeeded\` or \`failed\`, or inspect durable work with \`GET /api/v1/jobs\` and \`GET /api/v1/outbox\`. Search at \`GET /api/v1/repositories/{repository_id}/symbols?q=PaymentService\`. Each result includes its commit, path, exact line range, and source excerpt.
+Poll \`GET /api/v1/ingestions/{ingestion_id}\` until the ingestion is \`succeeded\` or \`failed\`, or inspect durable work with \`GET /api/v1/jobs\` and \`GET /api/v1/outbox\`. Search at \`GET /api/v1/repositories/{repository_id}/search?q=retrieval\`. Each result includes its commit, path, exact line range, and source excerpt.
 
 ### Docker Compose
 
