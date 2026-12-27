@@ -226,6 +226,32 @@ Register it with `source_type` set to `local` and `source` set to the absolute G
 
 Poll `GET /api/v1/ingestions/{ingestion_id}` until the ingestion is `succeeded` or `failed`, or inspect durable work with `GET /api/v1/jobs` and `GET /api/v1/outbox`. Search at `GET /api/v1/repositories/{repository_id}/search?q=retrieval`. Each result includes its commit, path, exact line range, and source excerpt.
 
+Sample response:
+
+```json
+{
+  "repository_id": "repo_01J...",
+  "query": "retrieval",
+  "commit_hash": "18f2ba7...",
+  "channels": {
+    "database": "available",
+    "opensearch_bm25": "disabled",
+    "qdrant_dense": "disabled"
+  },
+  "results": [
+    {
+      "path": "src/codemind/main.py",
+      "commit_hash": "18f2ba7...",
+      "symbol_name": "search_code",
+      "start_line": 745,
+      "end_line": 755,
+      "score": 0.032,
+      "excerpt": "@app.get(\"/api/v1/repositories/{repository_id}/search\", tags=[\"retrieval\"])..."
+    }
+  ]
+}
+```
+
 The response names the commit it was answered from and the exact line range of each hit, so a result can be checked against the tree. A search for `retrieval` on this repository, trimmed to its first result:
 
 ```json
