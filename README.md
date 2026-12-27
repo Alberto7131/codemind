@@ -226,6 +226,36 @@ Register it with \`source_type\` set to \`local\` and \`source\` set to the abso
 
 Poll \`GET /api/v1/ingestions/{ingestion_id}\` until the ingestion is \`succeeded\` or \`failed\`, or inspect durable work with \`GET /api/v1/jobs\` and \`GET /api/v1/outbox\`. Search at \`GET /api/v1/repositories/{repository_id}/search?q=retrieval\`. Each result includes its commit, path, exact line range, and source excerpt.
 
+The response names the commit it was answered from and the exact line range of each hit, so a result can be checked against the tree. A search for \`retrieval\` on this repository, trimmed to its first result:
+
+\`\`\`json
+{
+  "repository_id": "850ea570-3d88-41c1-b3f0-6e93fedbd801",
+  "query": "retrieval",
+  "commit_hash": "e2b50378b6d3efbc3681fc83c1f2afc4f4bbf7f9",
+  "channels": {
+    "database_lexical": "available",
+    "symbol_name": "available",
+    "opensearch_bm25": "disabled",
+    "qdrant_dense": "disabled"
+  },
+  "results": [
+    {
+      "score": 0.01639344262295082,
+      "kind": "file",
+      "path": "src/codemind/main.py",
+      "commit_hash": "e2b50378b6d3efbc3681fc83c1f2afc4f4bbf7f9",
+      "start_line": 59,
+      "end_line": 64,
+      "source": "from codemind.pr_intel.analyzer import analyze_pull_request_impact\nfrom codemind.pr_intel.checks import publish_pr_check_run\nfrom codemind.retrieval import (\n    graph_edges_for_frontier,\n    search_opensearch,\n    search_qdrant,",
+      "channels": [
+        "database_lexical"
+      ]
+    }
+  ]
+}
+\`\`\`
+
 ### Docker Compose
 
 \`\`\`powershell
